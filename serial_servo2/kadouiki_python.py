@@ -1,9 +1,8 @@
 import serial
 import streamlit as st
- 
+import streamlit.components.v1 as components
 #接続の安定に必要かも
 import time
- 
  
 st.title("角度制御パネル")
  
@@ -18,18 +17,22 @@ def get_serial_connection():
     return ser
 ser = get_serial_connection()
  
-#スライダーで角度コントロール
-num1 = st.slider("角度を選択", min_value = 0, max_value = 180, value = 0)
-num2 = st.slider("角度を選択", min_value = 0, max_value = 180, value = 0, key="num2")
-
-#可動域
-#x_motion = st.slider("xの範囲", min_value = -130, max_value = 130, value = 0)
-#y_motion = st.slider("yの範囲", min_value = -45, max_value = 45, value = 0)
+slider = components.declare_component(
+    "slider_component",
+    path="./slider_component"
+)
  
  
 #通信できている場合のみ実行
 if ser and ser.is_open:
     try:
+        slider = components.declare_component(
+           "slider_component",
+           path="./slider_component"
+        )
+        value = slider(default={"slider1": 0, "slider2": 0})
+        num1 = value["slider1"]
+        num2 = value["slider2"]
         #バックスラッシュがなぜか￥に、、、
         data = f"{num1:03d}{num2:03d}"
         #ser.write(b"str(data).encode()\n")
