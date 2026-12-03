@@ -1,1 +1,29 @@
+<html>
+  <body>
+    <div>
+      <h5>サーボ１</h5>
+      <input id="Slider1" type="range" min="0" max="180" value="0">
+      <br>
+      <h5>サーボ２</h5>
+      <input id="Slider2" type="range" min="0" max="180" value="0">
+      <br>
+      <span>サーボ１：</span>
+      <span id="servo1_value">0</span>
+      <span>,サーボ２：</span>
+      <span id="servo2_value">0</span>
+    </div>
+    <script>
+      slider1 = document.getElementById("Slider1");
+      slider2 = document.getElementById("Slider2");
+      value1 = document.getElementById("servo1_value");
+      value2 = document.getElementById("servo2_value");
 
+      slider1.addEventListener("input", () => {
+        value1.textContent = slider1.value;
+      });
+      slider2.addEventListener("input", () => {
+        value2.textContent = slider2.value;
+      });
+    </script>
+  </body>
+</html>
