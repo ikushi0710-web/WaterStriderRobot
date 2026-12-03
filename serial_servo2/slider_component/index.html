@@ -20,11 +20,11 @@
 
       slider1.addEventListener("input", () => {
         value1.textContent = slider1.value;
-        Streamlit.setConponentValue(Number(value1.value));
+        Streamlit.setConponentValue({"slider1": Number(value1.value),"slider2": Number(value2.value)});
       });
       slider2.addEventListener("input", () => {
         value2.textContent = slider2.value;
-        Streamlit.setConponentValue(Number(value2.value));
+        Streamlit.setConponentValue({"slider1": Number(value1.value),"slider2": Number(value2.value)});
       });
     </script>
   </body>
